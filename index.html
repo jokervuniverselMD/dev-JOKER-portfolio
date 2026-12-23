@@ -163,6 +163,283 @@ footer a{color:var(--cyan);text-decoration:none}
 <body>
 <canvas id="particles"></canvas>
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05080d">
+  <meta name="description" content="JOKERDEV — Dev Klinthon. Developer, Educator and Tech Creator.">
+  <title>JOKERDEV | Dev Klinthon</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="#home" class="logo">JOKER<span>DEV.</span></a>
+
+    <div class="nav-links" data-navigation>
+      <a href="#home" class="active">Accueil</a>
+      <a href="#about">À propos</a>
+      <a href="#skills">Compétences</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projets</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center">
+      <select id="language" aria-label="Language" style="width:auto;margin:0">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+      </select>
+
+      <button class="btn btn-outline" data-theme-toggle aria-label="Changer le thème">☼</button>
+      <button class="btn btn-outline" data-menu-toggle aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <span class="hero-label">JOKER.DEV / 01 — SYSTEM ONLINE ✦</span>
+
+    <p style="color:var(--green);letter-spacing:4px;font-weight:700">
+      DEVELOPER ⌁ EDUCATOR ⌁ TECH
+    </p>
+
+    <h1>
+      THINK.<br>
+      <span class="gradient-text">CREATE.</span><br>
+      BUILD.
+    </h1>
+
+    <p>
+      Bienvenue dans mon univers numérique.
+      Je suis Jokerdev, passionné par la technologie,
+      la programmation, la création et l'innovation.
+      J'apprends, je construis et je partage mes connaissances.
+    </p>
+
+    <div style="display:flex;gap:15px;flex-wrap:wrap">
+      <a href="#projects" class="btn btn-primary">Explorer mes projets ↗</a>
+      <a href="#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+
+    <p style="margin-top:35px;font-size:13px">
+      Code • Learn • Teach • Build
+    </p>
+  </div>
+
+  <div class="hero-visual">
+    <div class="orb-3d"></div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="hero-label">02 / ABOUT ME</span>
+  <h2 class="section-title">L'univers de <span class="gradient-text">JOKERDEV.</span></h2>
+
+  <p class="section-subtitle">
+    ⇢ • 〈 • • ᴅᴇᴠ • • ᴋʟɪɴᴛʜᴏɴ • ↼
+  </p>
+
+  <div class="cards-grid">
+    <article class="card">
+      <h3>👨‍💻 Developer</h3>
+      <p>Exploration du développement web, programmation et conception de solutions numériques.</p>
+    </article>
+
+    <article class="card">
+      <h3>📚 Educator</h3>
+      <p>Partager les connaissances, apprendre ensemble et rendre la technologie plus accessible.</p>
+    </article>
+
+    <article class="card">
+      <h3>🚀 Tech Creator</h3>
+      <p>Imaginer, expérimenter et construire de nouveaux projets technologiques.</p>
+    </article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="hero-label">03 / SKILLS</span>
+  <h2 class="section-title">Mes <span class="gradient-text">compétences.</span></h2>
+  <p class="section-subtitle">
+    Mes domaines de pratique et de progression.
+    Les niveaux seront personnalisables depuis l'administration.
+  </p>
+
+  <div class="skills-grid">
+
+    <article class="skill-card">
+      <h3>HTML5</h3>
+      <p>Structure web</p>
+      <div class="skill-level"><span style="width:70%"></span></div>
+    </article>
+
+    <article class="skill-card">
+      <h3>CSS3</h3>
+      <p>Design et interfaces</p>
+      <div class="skill-level"><span style="width:60%"></span></div>
+    </article>
+
+    <article class="skill-card">
+      <h3>JavaScript</h3>
+      <p>Développement interactif</p>
+      <div class="skill-level"><span style="width:40%"></span></div>
+    </article>
+
+    <article class="skill-card">
+      <h3>Git & GitHub</h3>
+      <p>Gestion de projets</p>
+      <div class="skill-level"><span style="width:55%"></span></div>
+    </article>
+
+    <article class="skill-card">
+      <h3>Cybersecurity</h3>
+      <p>Apprentissage et sécurité numérique</p>
+      <div class="skill-level"><span style="width:30%"></span></div>
+    </article>
+
+    <article class="skill-card">
+      <h3>UI / UX Design</h3>
+      <p>Conception d'interfaces</p>
+      <div class="skill-level"><span style="width:45%"></span></div>
+    </article>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="hero-label">04 / SERVICES</span>
+  <h2 class="section-title">Ce que je <span class="gradient-text">construis.</span></h2>
+
+  <div class="cards-grid">
+    <article class="card">
+      <h3>🌐 Web Development</h3>
+      <p>Création et développement de sites web.</p>
+    </article>
+
+    <article class="card">
+      <h3>🎨 Digital Design</h3>
+      <p>Interfaces modernes, design et identité numérique.</p>
+    </article>
+
+    <article class="card">
+      <h3>🤖 Bot Development</h3>
+      <p>Expérimentation et développement de bots et assistants numériques.</p>
+    </article>
+
+    <article class="card">
+      <h3>📖 Tech Education</h3>
+      <p>Partage de connaissances et apprentissage informatique.</p>
+    </article>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <span class="hero-label">05 / PORTFOLIO</span>
+  <h2 class="section-title">Mes <span class="gradient-text">projets.</span></h2>
+
+  <p class="section-subtitle">
+    Une sélection de mes créations et expériences numériques.
+  </p>
+
+  <div class="projects-grid">
+
+    <article class="project-card">
+      <div style="font-size:55px;margin-bottom:20px">🌐</div>
+      <h3>JOKERDEV Portfolio</h3>
+      <p>Mon espace personnel de présentation et de création numérique.</p>
+      <p style="margin-top:15px">HTML • CSS • JavaScript</p>
+      <span class="hero-label">In development</span>
+    </article>
+
+    <article class="project-card">
+      <div style="font-size:55px;margin-bottom:20px">🤖</div>
+      <h3>Joker Mini</h3>
+      <p>Concept de plateforme de communication numérique.</p>
+      <span class="hero-label">Project concept</span>
+    </article>
+
+    <article class="project-card">
+      <div style="font-size:55px;margin-bottom:20px">🎬</div>
+      <h3>JOKER STREAM</h3>
+      <p>Concept de plateforme de streaming et de partage de contenus.</p>
+      <span class="hero-label">In development</span>
+    </article>
+
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <span class="hero-label">06 / CONNECT</span>
+  <h2 class="section-title">Connectons-nous.</h2>
+
+  <p class="section-subtitle">
+    Retrouvez JOKERDEV sur les plateformes numériques.
+  </p>
+
+  <div class="social-links" id="social-links">
+    <a href="https://github.com/jokervuniverselMD" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="#" aria-label="WhatsApp à configurer">WhatsApp</a>
+    <a href="#" aria-label="Telegram à configurer">Telegram</a>
+    <a href="#" aria-label="YouTube à configurer">YouTube</a>
+    <a href="#" aria-label="TikTok à configurer">TikTok</a>
+    <a href="#" aria-label="Instagram à configurer">Instagram</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="hero-label">07 / CONTACT</span>
+  <h2 class="section-title">Créons quelque chose de <span class="gradient-text">grand.</span></h2>
+
+  <p class="section-subtitle">
+    Une idée, un projet ou une collaboration ?
+    Prenons contact.
+  </p>
+
+  <form id="contact-form">
+    <input type="text" name="name" placeholder="Votre nom" required>
+    <input type="email" name="email" placeholder="Votre adresse email" required>
+    <textarea name="message" rows="6" placeholder="Votre message..." required></textarea>
+    <button class="btn btn-primary" type="submit">Préparer mon message ↗</button>
+    <p id="contact-status" role="status"></p>
+  </form>
+</section>
+
+</main>
+
+<footer>
+  <h2 class="logo">JOKER<span>DEV.</span></h2>
+  <p>Developer ⌁ Educator ⌁ Tech</p>
+  <p>Code • Learn • Teach • Build</p>
+  <p style="margin-top:20px">
+    © <span data-year></span> Dev Klinthon. All rights reserved.
+  </p>
+  <p style="margin-top:15px">
+    <a href="admin/">Administration ↗</a>
+  </p>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/language.js" defer></script>
+
 <header>
 <a class="logo" href="#home">JOKER<span>DEV.</span></a>
 <nav id="nav">
