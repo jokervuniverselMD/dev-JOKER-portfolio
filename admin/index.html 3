@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>JOKERDEV — Administration</title>
+
+  <style>
+    :root {
+      --bg: #080d12;
+      --panel: #111b24;
+      --text: #edfaff;
+      --muted: #91a5b2;
+      --cyan: #00d9ff;
+      --green: #00e6a0;
+      --border: #263844;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 24px;
+      background:
+        radial-gradient(circle at top right, #063b493d, transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      color: var(--cyan);
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .panel {
+      padding: 24px;
+      margin-bottom: 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 15px 40px #0005;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: 19px;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 7px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 13px;
+      color: var(--text);
+      background: #091219;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--cyan);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 12px 19px;
+      border: 0;
+      border-radius: 9px;
+      background: linear-gradient(120deg, var(--cyan), var(--green));
+      color: #061116;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: .85;
+    }
+
+    .secondary {
+      color: var(--text);
+      background: #263844;
+    }
+
+    .danger {
+      color: white;
+      background: #a83248;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .status {
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 14px; }
+      .panel { padding: 17px; }
+      header h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <h1>JOKERDEV / ADMIN</h1>
+      <p>Administration du portfolio — Dev Klinthon</p>
+    </header>
+
+    <!-- CONNEXION -->
+    <section class="panel" id="login-panel">
+      <h2>Connexion administrateur</h2>
+
+      <form id="login-form">
+        <label for="admin-email">Adresse e-mail</label>
+        <input
+          id="admin-email"
+          type="email"
+          placeholder="Votre e-mail administrateur"
+          autocomplete="username"
+          required
+        >
+
+        <label for="admin-password">Mot de passe</label>
+        <input
+          id="admin-password"
+          type="password"
+          placeholder="Votre mot de passe"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit">Se connecter</button>
+      </form>
+
+      <p id="login-status" class="status" aria-live="polite"></p>
+      <p class="note">
+        L'accès sera vérifié par le système d'authentification sécurisé.
+      </p>
+    </section>
+
+    <!-- TABLEAU DE BORD -->
+    <section id="dashboard" class="hidden">
+
+      <div class="panel topbar">
+        <div>
+          <h2>Tableau de bord</h2>
+          <p class="status">Bienvenue dans votre espace administrateur.</p>
+        </div>
+        <button id="logout-button" class="secondary">Déconnexion</button>
+      </div>
+
+      <!-- PROFIL -->
+      <section class="panel">
+        <h2>Modifier mon profil</h2>
+
+        <form id="profile-form">
+          <label for="profile-name">Nom professionnel</label>
+          <input id="profile-name" type="text" placeholder="Dev Klinthon">
+
+          <label for="profile-title">Titre</label>
+          <input id="profile-title" type="text"
+            placeholder="Developer • Educator • Tech">
+
+          <label for="profile-bio">Présentation</label>
+          <textarea id="profile-bio"
+            placeholder="Présentez-vous ici..."></textarea>
+
+          <label for="profile-email">E-mail de contact public</label>
+          <input id="profile-email" type="email"
+            placeholder="contact@example.com">
+
+          <button type="submit">Enregistrer le profil</button>
+        </form>
+      </section>
+
+      <!-- COMPÉTENCES -->
+      <section class="panel">
+        <h2>Gérer les compétences</h2>
+
+        <form id="skill-form">
+          <label for="skill-name">Nom de la compétence</label>
+          <input id="skill-name" type="text"
+            placeholder="Exemple : JavaScript" required>
+
+          <label for="skill-level">Niveau (1 à 6)</label>
+          <select id="skill-level" required>
+            <option value="1">Niveau 1</option>
+            <option value="2">Niveau 2</option>
+            <option value="3">Niveau 3</option>
+            <option value="4">Niveau 4</option>
+            <option value="5">Niveau 5</option>
+            <option value="6">Niveau 6</option>
+          </select>
+
+          <button type="submit">Ajouter la compétence</button>
+        </form>
+
+        <div id="skills-list" class="status"></div>
+      </section>
+
+      <!-- PROJETS -->
+      <section class="panel">
+        <h2>Gérer les projets</h2>
+
+        <form id="project-form">
+          <label for="project-name">Nom du projet</label>
+          <input id="project-name" type="text"
+            placeholder="Nom du projet" required>
+
+          <label for="project-description">Description</label>
+          <textarea id="project-description"
+            placeholder="Description du projet"></textarea>
+
+          <label for="project-link">Lien du projet</label>
+          <input id="project-link" type="url"
+            placeholder="https://...">
+
+          <button type="submit">Ajouter le projet</button>
+        </form>
+
+        <div id="projects-list" class="status"></div>
+      </section>
+
+      <!-- RÉSEAUX SOCIAUX -->
+      <section class="panel">
+        <h2>Réseaux sociaux</h2>
+
+        <form id="social-form">
+          <label for="social-name">Plateforme</label>
+          <input id="social-name" type="text"
+            placeholder="Telegram, WhatsApp, YouTube..." required>
+
+          <label for="social-link">Lien du profil</label>
+          <input id="social-link" type="url"
+            placeholder="https://..." required>
+
+          <button type="submit">Ajouter le réseau</button>
+        </form>
+
+        <div id="socials-list" class="status"></div>
+      </section>
+
+      <!-- MOT DE PASSE -->
+      <section class="panel">
+        <h2>Sécurité du compte</h2>
+
+        <form id="password-form">
+          <label for="new-password">Nouveau mot de passe</label>
+          <input id="new-password" type="password"
+            minlength="8" autocomplete="new-password"
+            placeholder="8 caractères minimum" required>
+
+          <button type="submit">Modifier le mot de passe</button>
+        </form>
+
+        <p class="note">
+          Le changement de mot de passe sera géré par le service
+          d'authentification, après connexion.
+        </p>
+      </section>
+
+      <p id="admin-status" class="status" aria-live="polite"></p>
+
+    </section>
+
+    <footer class="note">
+      © 2026 JOKERDEV — Administration privée.
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
