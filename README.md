@@ -1,6 +1,4 @@
-#JOKERDEV — Dev Klinthon Portfolio
 
-**Developer ⌁ Educator ⌁ Tech**
 
 Welcome to the official portfolio of Dev Klinthon, also known as JOKERDEV.
 
