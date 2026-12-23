@@ -1,0 +1,92 @@
+
+-- JOKERDEV PORTFOLIO
+-- Tables et règles de sécurité Supabase
+
+create table if not exists public.portfolio_content (
+  id integer primary key,
+  content jsonb not null default '{}'::jsonb
+);
+
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade
+);
+
+alter table public.portfolio_content enable row level security;
+alter table public.admin_users enable row level security;
+
+-- Tout visiteur peut lire le contenu public du portfolio.
+drop policy if exists "Public can read portfolio" 
+on public.portfolio_content;
+
+create policy "Public can read portfolio"
+on public.portfolio_content
+for select
+to anon, authenticated
+using (true);
+
+-- Seuls les administrateurs autorisés peuvent modifier le contenu.
+drop policy if exists "Admins can update portfolio"
+on public.portfolio_content;
+
+create policy "Admins can update portfolio"
+on public.portfolio_content
+for update
+to authenticated
+using (
+  exists (
+    select 1
+    from public.admin_users
+    where admin_users.user_id = (select auth.uid())
+  )
+)
+with check (
+  exists (
+    select 1
+    from public.admin_users
+    where admin_users.user_id = (select auth.uid())
+  )
+);
+
+-- Un administrateur peut consulter uniquement sa propre entrée.
+drop policy if exists "Admins can read own access"
+on public.admin_users;
+
+create policy "Admins can read own access"
+on public.admin_users
+for select
+to authenticated
+using (user_id = (select auth.uid()));
+
+-- Contenu initial du portfolio.
+insert into public.portfolio_content (id, content)
+values (
+  1,
+  '{
+    "profile": {
+      "name": "Dev Klinthon",
+      "title": "Developer • Educator • Tech",
+      "bio": "Code • Learn • Teach • Build",
+      "email": "hilairedarbensterlin@gmail.com"
+    },
+    "skills": [
+      {"name": "HTML5", "level": 5},
+      {"name": "CSS3", "level": 5},
+      {"name": "JavaScript", "level": 4},
+      {"name": "Git & GitHub", "level": 4},
+      {"name": "Cybersecurity", "level": 3},
+      {"name": "UI/UX", "level": 4}
+    ],
+    "projects": [],
+    "socials": []
+  }'::jsonb
+)
+on conflict (id) do nothing;
+
+-- Après avoir créé ton compte dans Supabase Authentication,
+-- exécute cette commande séparément en remplaçant l'adresse
+-- par l'adresse exacte de ton compte administrateur :
+--
+-- insert into public.admin_users (user_id)
+-- select id from auth.users
+-- where email = 'TON_EMAIL_ADMIN'
+-- on conflict (user_id) do nothing;
