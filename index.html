@@ -1,0 +1,65 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portfolio de Darbens Sterlin, alias Joker développeur : code, cybersécurité éthique, projets et laboratoire de programmation."><meta name="theme-color" content="#070812"><meta property="og:type" content="website"><meta property="og:url" content="https://jokervuniverselmd.github.io/dev-JOKER-portfolio/"><meta property="og:title" content="Darbens Sterlin, Joker développeur"><meta property="og:description" content="Mon portfolio : code, cybersécurité éthique et jeux."><meta property="og:image" content="https://jokervuniverselmd.github.io/dev-JOKER-portfolio/images/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>Darbens Sterlin — Joker développeur</title><link rel="stylesheet" href="style.css"></head><body>
+<nav aria-label="Navigation principale"><a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#labo">Codes</a><a href="#commandes">Commandes</a><a href="#contact">Contact</a><a href="jeux.html">Jeux</a><a href="admin.html">Admin</a></nav>
+<div id="voyage"><div id="scene"><div id="monde"><div id="anneau"></div><div class="sol"></div><div class="perso" id="perso"></div></div>
+<header id="titre"><h1 id="pseudo"></h1><p id="accroche"></p><p>Fais défiler pour descendre dans le mur.</p></header>
+<div id="sorti" hidden><pre id="s-texte"></pre></div>
+<div id="legende" hidden><h2 id="s-titre"></h2><a id="s-lien" class="bouton">Visiter le projet</a></div>
+<header id="fin" hidden><h2>Ton projet, le prochain sur le mur.</h2><a class="bouton" href="#contact">Me contacter</a></header></div></div>
+<section id="apropos"><h2>À propos</h2><img id="photo" alt="" hidden><p id="texte"></p><br><div class="liste" id="competences"></div></section>
+<section id="projets"><h2>Projets</h2><div id="liste-projets"></div></section>
+<section id="labo"><h2>Laboratoire de code</h2><div class="liste" id="onglets"></div><pre><code id="code"></code></pre><br><button id="copier">Copier le code</button></section>
+<section id="commandes"><h2>Commandes utiles</h2><p class="section-intro">Des commandes pratiques pour travailler proprement, vérifier le projet et préparer une publication.</p><div id="liste-commandes" class="commandes"></div></section><section id="contact"><h2>Contact</h2><div class="liste" id="liens"></div></section>
+<script src="data.js"></script><script src="common.js"></script><script>
+const d=charger();
+$('pseudo').textContent=d.pseudo;$('accroche').textContent=d.accroche;$('texte').textContent=d.apropos;
+if(/^https:\/\/|^images\//.test(d.photo)){$('photo').src=d.photo;$('photo').alt=d.nom;$('photo').hidden=false}
+d.competences.split(',').forEach(c=>$('competences').append(el('span',c.trim(),'puce')));
+d.projets.forEach(p=>{const c=el('div','','carte');c.append(el('h3',p.titre),el('p',p.texte));
+  if(lienSur(p.lien)){const a=el('a','Voir le projet');a.href=p.lien;a.rel='noopener';c.append(a)}$('liste-projets').append(c)});
+const montrer=i=>$('code').textContent=d.codes[i]?.code||'';
+d.codes.forEach((c,i)=>{const b=el('button',c.titre);b.onclick=()=>montrer(i);$('onglets').append(b)});montrer(0);
+const commandes=d.commandes||[],lc=$('liste-commandes');
+commandes.forEach(c=>{const card=el('article','','commande');card.append(el('h3',c.titre),el('p',c.texte));const pre=el('pre');pre.append(el('code',c.commande));const copy=el('button','Copier');copy.onclick=async()=>{try{await navigator.clipboard.writeText(c.commande);copy.textContent='Copié'}catch(e){copy.textContent='Copie impossible'}};card.append(pre,copy);lc.append(card)});
+$('copier').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copier').textContent='Code copié'}catch(e){$('copier').textContent='Copie impossible'}};
+[['TikTok',d.tiktok],['Chaîne WhatsApp',d.whatsapp],['GitHub',d.github],['E-mail',d.email&&'mailto:'+d.email]].forEach(([n,u])=>{
+  if(!lienSur(u))return;const a=el('a',n,'bouton');a.href=u;a.rel='noopener';$('liens').append(a)});
+decoder(d.contact).split(',').map(x=>x.trim()).filter(Boolean).forEach((v,i)=>{
+  const num=v.replace(/[\s+().-]/g,'');
+  const url=/^\d{8,15}$/.test(num)?'https://wa.me/'+num+'?text='+encodeURIComponent(d.message||''):/^https:\/\/wa\.me\//.test(v)?v:'';
+  if(!url)return;const b=el('button',i?'WhatsApp, deuxième numéro':'M’écrire sur WhatsApp');b.onclick=()=>window.open(url,'_blank','noopener');$('liens').append(b)});
+// Voyage 3D piloté par le défilement
+const items=[...d.projets.map(p=>({t:p.titre,x:p.texte,l:lienSur(p.lien)})),...d.codes.map(c=>({t:c.titre,x:c.code,l:''}))];
+const COL=18,R=600,N=items.length,V=$('voyage'),S=$('scene');
+const pas=()=>innerHeight*.8,teinte=k=>(k*53)%360;
+V.style.height=`calc(${(N+3.8)*80}vh + 100vh)`;
+for(let r=0;r<6&&N;r++)for(let c=0;c<COL;c++){
+  const k=(c+r*3)%N,b=el('button','','ecran');
+  b.append(el('b',items[k].t),el('small',items[k].x));b.style.setProperty('--h',teinte(k));
+  b.style.transform=`rotateY(${c*360/COL}deg) translate3d(0,${140-r*138}px,-${R}px)`;
+  b.onclick=()=>{if(bouge<8)scrollTo({top:V.offsetTop+(2.5+k)*pas(),behavior:'smooth'})};
+  $('anneau').append(b)}
+let extra=0,glisse=null,bouge=0,doux=scrollY,vu=-1;
+S.onpointerdown=e=>{glisse=e.clientX;bouge=0};
+addEventListener('pointerup',()=>glisse=null);addEventListener('pointercancel',()=>glisse=null);
+addEventListener('pointermove',e=>{if(glisse===null)return;const dx=e.clientX-glisse;glisse=e.clientX;bouge+=Math.abs(dx);extra+=dx*.2});
+const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function image(){
+  requestAnimationFrame(image);
+  doux+=(scrollY-doux)*(calme?1:.12);
+  const t=Math.max(0,(doux-V.offsetTop)/pas());
+  let q=Math.min(t/2,1);q=q*q*(3-2*q);
+  const f=Math.min(Math.max(t-2-N,0),1),haut=Math.max(1-q,f);
+  const P=Math.max(300,Math.min(600,innerWidth*.8));
+  if(!calme&&glisse===null)extra+=.04;
+  S.style.perspective=P+'px';
+  const angle=extra+t*22;
+  $('monde').style.transform=`translateZ(${P}px) rotateX(${-90*haut}deg) translate3d(0,${1150*haut}px,${-270*(1-haut)}px)`;
+  $('anneau').style.transform=`rotateY(${angle}deg)`;
+  $('titre').hidden=t>.8;$('fin').hidden=f<.5;
+  const k=t>=2&&t<2+N?Math.floor(t-2):-1;
+  if(k!==vu){vu=k;$('sorti').hidden=$('legende').hidden=k<0;
+    if(k>=0){const it=items[k];$('sorti').style.setProperty('--h',teinte(k));$('s-texte').textContent=it.x;$('s-titre').textContent=it.t;
+      $('s-lien').hidden=!it.l;if(it.l)$('s-lien').href=it.l}}
+})();
+</script><script src="effets.js"></script><script src="robot.js"></script><script src="univers.js"></script></body></html>
