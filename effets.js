@@ -8,8 +8,8 @@ boite.append(el('h2','Que veux-tu découvrir ?'));
 const grille=el('div','','portes');boite.append(grille);
 const fond=[...document.body.children].filter(e=>e.tagName!=='CANVAS'&&e.tagName!=='SCRIPT');
 function ouvrir(o){porte.hidden=!o;document.body.style.overflow=o?'hidden':'';fond.forEach(e=>e.inert=o);if(o)grille.querySelector('button')?.focus({preventScroll:true})}
-[['Le mur 3D','voyage'],['Qui je suis','apropos'],['Mes projets','projets'],['Les codes','labo'],['Me contacter','contact']].forEach(([n,id])=>{
-  const b=el('button',n,'porte3d');b.onclick=()=>{ouvrir(false);aller(id)};grille.append(b)});
+[['Le mur 3D','voyage'],['Qui je suis','apropos'],['Mes projets','projets'],['Mode jeux','jeux.html'],['Football 3D','football.html'],['Les codes','labo'],['Me contacter','contact']].forEach(([n,id])=>{
+  const b=el('button',n,'porte3d');b.onclick=()=>{ouvrir(false);if(id.endsWith('.html'))location.href=id;else aller(id)};grille.append(b)});
 document.body.append(porte);
 const menu=el('a','Menu');menu.href='#';menu.onclick=e=>{e.preventDefault();ouvrir(true)};document.querySelector('nav').prepend(menu);
 if(!location.hash){ouvrir(true);let n=calme?100:0;const t=setInterval(()=>{n=Math.min(100,n+4);pc.textContent=n+' %';

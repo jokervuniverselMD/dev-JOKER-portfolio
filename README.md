@@ -6,7 +6,7 @@
 
 *« Comprendre, construire, protéger. »*
 
-**[🌐 Voir le portfolio](https://jokervuniverselmd.github.io/dev-JOKER-portfolio/)** · **[🎮 Jouer](https://jokervuniverselmd.github.io/dev-JOKER-portfolio/jeux.html)** · **[🎵 TikTok](https://tiktok.com/@jokertec.dev)** · **[💬 Chaîne WhatsApp](https://whatsapp.com/channel/0029VbDxbVnDTkK6xgnh7L1L)**
+**[🌐 Voir le portfolio](https://jokervuniverselmd.github.io/dev-JOKER-portfolio/)** · **[🎮 Jouer](https://jokervuniverselmd.github.io/dev-JOKER-portfolio/jeux.html)** · **[⚽ Football 3D](https://jokervuniverselmd.github.io/dev-JOKER-portfolio/football.html)** · **[🎵 TikTok](https://tiktok.com/@jokertec.dev)** · **[💬 Chaîne WhatsApp](https://whatsapp.com/channel/0029VbDxbVnDTkK6xgnh7L1L)**
 
 </div>
 
@@ -26,6 +26,8 @@
 | ⚽ Football | *Séance de tirs au but avec joueurs 3D génériques* |
 
 *Échecs avec règles complètes et plateau 3D, vues en relief pour les autres plateaux et la table de cartes, quatre niveaux, jeu à plusieurs sur un téléphone ou en ligne avec un code.*
+
+*Le défi de tirs au but dispose aussi de sa propre page : terrain de stade plus grand, éclairage, tribunes, joueurs et ballon animés.*
 
 ## 🛠️ *Technologies*
 

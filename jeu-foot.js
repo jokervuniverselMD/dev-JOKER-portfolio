@@ -3,6 +3,7 @@ function bonhomme(x,px,py,couleur,bras=0){x.strokeStyle=couleur;x.lineWidth=7;x.
   x.beginPath();[[0,-58,0,-30],[0,-30,-16,0],[0,-30,16,0],[0,-50,-24,-35-bras],[0,-50,24,-35-bras]].forEach(([a,b,c,d])=>{x.moveTo(px+a,py+b);x.lineTo(px+c,py+d)});x.stroke()}
 
 JEUX.foot={titre:'⚽ Football',lancer(){
+  const p=partie;
   const ZONES=['Haut gauche','Haut centre','Haut droite','Bas gauche','Bas centre','Bas droite'];
   const buts=[0,0],essais=[0,0];let tireur=0,tir=null,fini=false,anime=false,cache=false;
   const nom=j=>mode===0?(j?'L’ordinateur':'Toi'):'Joueur '+(j+1);
@@ -18,6 +19,7 @@ JEUX.foot={titre:'⚽ Football',lancer(){
   function box(w,h,d,color,x,y,z,parent=scene){
     const m=new T.Mesh(new T.BoxGeometry(w,h,d),material(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m
   }
+  function crowdBox(...args){const m=box(...args);m.castShadow=false;m.receiveShadow=false;return m}
   function sphere(radius,color,x,y,z,parent=scene){
     const m=new T.Mesh(new T.SphereGeometry(radius,20,16),material(color));m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m
   }
@@ -27,7 +29,13 @@ JEUX.foot={titre:'⚽ Football',lancer(){
   }
   function person(kit,skin,shorts,x,z){
     const g=new T.Group();g.position.set(x,0,z);scene.add(g);
+    const neck=new T.Mesh(new T.CylinderGeometry(.09,.1,.18,12),material(skin));neck.position.y=1.48;g.add(neck);
     sphere(.22,skin,0,1.58,0,g);
+    const hair=new T.Mesh(new T.SphereGeometry(.225,16,10,0,Math.PI*2,0,Math.PI/2),material('#211b1a'));hair.position.set(0,1.69,0);g.add(hair);
+    for(const side of [-1,1]){
+      sphere(.026,'#f7f2e8',side*.075,1.61,.198,g);
+      sphere(.012,'#20232a',side*.075,1.61,.22,g)
+    }
     const body=new T.Mesh(new T.CylinderGeometry(.28,.38,.76,18),material(kit));body.position.y=1.08;body.castShadow=true;g.add(body);
     const pants=new T.Mesh(new T.CylinderGeometry(.31,.28,.32,18),material(shorts));pants.position.y=.54;pants.castShadow=true;g.add(pants);
     segment(new T.Vector3(-.25,1.27,0),new T.Vector3(-.48,.84,0),.09,kit,g);
@@ -40,33 +48,62 @@ JEUX.foot={titre:'⚽ Football',lancer(){
   try{
     if(!T||!T.WebGLRenderer)throw new Error('WebGL indisponible');
     renderer=new T.WebGLRenderer({antialias:true,alpha:false});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(620,430);
-    renderer.domElement.style.width='min(96vw, 620px)';renderer.domElement.style.height='auto';
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(960,600);
+    renderer.domElement.style.width='min(96vw, 960px)';renderer.domElement.style.height='auto';
     renderer.domElement.setAttribute('role','img');renderer.domElement.setAttribute('aria-label','Terrain de football en 3D');
     renderer.domElement.__threeRenderer=renderer;
-    scene=new T.Scene();scene.background=new T.Color('#102641');
-    camera=new T.PerspectiveCamera(42,620/430,.1,100);camera.position.set(0,8.5,13);camera.lookAt(0,1,-.1);
-    scene.add(new T.HemisphereLight('#fff0ce','#243c2a',2));
-    const sun=new T.DirectionalLight('#fff4d8',3);sun.position.set(-5,10,7);sun.castShadow=true;scene.add(sun);
-    const grass=new T.Mesh(new T.PlaneGeometry(12,13),material('#20743b'));grass.rotation.x=-Math.PI/2;grass.position.z=-.5;grass.receiveShadow=true;scene.add(grass);
-    for(let i=0;i<8;i++)box(12,.008,1.62,i%2?'#247c40':'#1e6e37',0,.008,-6.5+i*1.65);
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+    scene=new T.Scene();scene.background=new T.Color('#7095a5');
+    camera=new T.PerspectiveCamera(42,960/600,.1,100);camera.position.set(0,8.5,16);camera.lookAt(0,.8,-.5);
+    scene.add(new T.HemisphereLight('#e7f5ff','#273c2c',1.25));
+    const sun=new T.DirectionalLight('#fff1ce',1.9);sun.position.set(-5,11,7);sun.castShadow=true;
+    sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+    const grass=new T.Mesh(new T.PlaneGeometry(12,13),material('#267b3f'));grass.rotation.x=-Math.PI/2;grass.position.z=-.5;grass.receiveShadow=true;scene.add(grass);
+    for(let i=0;i<8;i++)box(12,.012,1.62,i%2?'#318a48':'#24743d',0,.009,-6.5+i*1.65);
+    box(1.5,1.1,13,'#26364a',-7.1,.55,-.5);box(1.5,1.1,13,'#26364a',7.1,.55,-.5);
+    const seats=['#e6c24a','#e64c55','#3868a8','#f1eee5','#34865a'];
+    for(let row=0;row<3;row++)for(let i=0;i<12;i++){
+      const color=seats[(i*7+row*3)%seats.length],x=-5.5+i*1,y=.45+row*.32;
+      crowdBox(.72,.28,.36,color,x,y,-7.45);crowdBox(.36,.28,.72,seats[(i*3+row+2)%seats.length],-7.08,y,-5.5+i);
+      crowdBox(.36,.28,.72,seats[(i*5+row+1)%seats.length],7.08,y,-5.5+i)
+    }
+    box(12,.12,.22,'#35d6b0',0,.36,5.8);box(12,.12,.22,'#35d6b0',0,.36,-6.8);
     const lineMat=material('#e4f2dc');
     const line=(w,h,d,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),lineMat);m.position.set(x,y,z);scene.add(m)};
     line(8,.025,.04,0,.03,4.7);line(8,.025,.04,0,.03,-5.7);line(.04,.025,10,4,.03,-.5);line(.04,.025,10,-4,.03,-.5);
     line(6,.025,.04,0,.035,-3.9);line(.04,.025,1.8,3,.035,-4.8);line(.04,.025,1.8,-3,.035,-4.8);
+    line(.04,.025,10,0,.035,-.5);
+    const center=new T.Mesh(new T.TorusGeometry(1.1,.018,6,48),lineMat);center.rotation.x=Math.PI/2;center.position.set(0,.04,-.5);scene.add(center);
     const post='#f7f4e9';
     box(.12,2.1,.12,post,-4.1,1.05,-5.75);box(.12,2.1,.12,post,4.1,1.05,-5.75);box(8.3,.12,.12,post,0,2.1,-5.75);
     for(let i=0;i<=12;i++)lineNet(i/12);
     function lineNet(k){const x=-4+8*k;const a=new T.Vector3(x,0,-5.7),b=new T.Vector3(x*.92,2,-6.5);segment(a,b,.012,'#d7e5df',scene)}
     for(let i=1;i<=5;i++){const y=i/3;segment(new T.Vector3(-4,y,-5.7),new T.Vector3(4,y,-5.7),.009,'#d7e5df',scene)}
     for(let i=0;i<=12;i++){const x=-4+8*i/12;segment(new T.Vector3(x,0,-5.7),new T.Vector3(x*.92,2,-6.5),.008,'#d7e5df',scene)}
-    keeper=person('#f2b83d','#a96b48','#3c4355',0,-4.35);
-    person('#e94755','#774b35','#202b45',0,3.35);
+    keeper=person('#ffbd35','#9b6045','#27364d',0,-4.35);
+    const striker=person('#7b54df','#a96848','#f1eee5',0,3.35);
     ball=new T.Group();scene.add(ball);
-    sphere(.22,'#fffdf4',0,0,0,ball);
-    for(let i=0;i<5;i++){const a=i*Math.PI*2/5;sphere(.055,'#17151b',Math.cos(a)*.15,Math.sin(a)*.15,Math.cos(a*2)*.12,ball)}
+    const ballCanvas=document.createElement('canvas');ballCanvas.width=512;ballCanvas.height=256;
+    const bx=ballCanvas.getContext('2d');bx.fillStyle='#f8f7f1';bx.fillRect(0,0,512,256);bx.fillStyle='#1d2530';
+    for(let row=0;row<2;row++)for(let col=0;col<4;col++){
+      const cx=64+col*128+(row%2)*64,cy=64+row*128;
+      bx.beginPath();for(let i=0;i<5;i++){const a=-Math.PI/2+i*Math.PI*2/5,x=cx+24*Math.cos(a),y=cy+24*Math.sin(a);i?bx.lineTo(x,y):bx.moveTo(x,y)}bx.closePath();bx.fill()
+    }
+    const ballTexture=new T.CanvasTexture(ballCanvas);
+    const matchBall=new T.Mesh(new T.SphereGeometry(.22,32,24),new T.MeshStandardMaterial({map:ballTexture,roughness:.48}));
+    matchBall.castShadow=true;ball.add(matchBall);
     scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
     $('plateau').insertBefore(renderer.domElement,zone);renderer.render(scene,camera);
+    const depart=performance.now();
+    (function animation(t){
+      if(p!==partie||!renderer)return;
+      requestAnimationFrame(animation);
+      const s=(t-depart)/1000;
+      ball.rotation.set(s*1.4,s*2.1,s*.9);
+      if(!anime){keeper.position.x=Math.sin(s*1.4)*.3;keeper.position.y=Math.abs(Math.sin(s*2.4))*.025;striker.position.y=Math.abs(Math.sin(s*2.1+1))*.018}
+      camera.position.x=Math.sin(s*.16)*.35;camera.lookAt(0,.8,-.5);
+      renderer.render(scene,camera)
+    })(performance.now());
   }catch(e){
     console.error('Le rendu 3D du football a échoué; affichage 2D activé.',e);
     if(renderer)renderer.dispose();renderer=null;scene=null;legacy=toile();$('plateau').insertBefore(legacy,zone);

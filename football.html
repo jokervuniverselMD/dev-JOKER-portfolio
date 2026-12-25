@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12351e">
+  <meta name="description" content="Joue au défi de tirs au but en 3D de Joker développeur.">
+  <title>Football 3D — Joker développeur</title>
+  <link rel="icon" href="joker.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="jeux.css">
+  <style>
+    body.football-page{background:radial-gradient(ellipse at 50% 0,#174c32,#07120d 68%);padding-top:20px}
+    .football-header{width:min(96vw,1000px);margin:0 auto 18px}
+    .football-header>a{display:inline-block;margin-bottom:10px}
+    .football-header h1{font-size:clamp(2rem,6vw,3.4rem);color:#f4f8ed}
+    .football-header p{max-width:62ch;margin:8px auto;color:#d4e7d7}
+    .football-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px auto}
+    .football-links a{padding:8px 15px;border:1px solid #a9e2b4;border-radius:999px;color:#f3fff2;text-decoration:none}
+    .football-links a:hover{background:#ffffff18}
+    .football-page #etat{color:#ddf59d}
+    .football-page #plateau{width:min(98vw,1000px);margin:0 auto}
+    .football-page #plateau>canvas{max-width:96vw;border:4px solid #dce8cf;border-radius:16px;box-shadow:0 20px 60px #000b}
+    .football-page .cages{width:min(96vw,960px);gap:10px}
+    .football-page .cages button{border-color:#a9e2b4;background:linear-gradient(145deg,#1a5033,#10261a)}
+    .football-page .cages button:hover{background:#286b42}
+    .football-page #options,.football-page #modes{gap:10px}
+  </style>
+</head>
+<body class="football-page">
+  <header class="football-header">
+    <a href="index.html">← Portfolio</a>
+    <h1>⚽ Football 3D</h1>
+    <p>Un défi de tirs au but dans un stade en 3D, avec ballon animé, gardien mobile et commandes tactiles.</p>
+    <nav class="football-links" aria-label="Pages de jeux">
+      <a href="jeux.html">Tous les jeux</a>
+      <a href="index.html">Menu du portfolio</a>
+    </nav>
+  </header>
+  <nav id="onglets" aria-label="Jeux disponibles"></nav>
+  <main>
+    <div id="modes"></div>
+    <div id="options"></div>
+    <p id="etat" role="status"></p>
+    <div id="plateau"></div>
+  </main>
+  <script src="three-lib.js"></script>
+  <script src="peer-lib.js"></script>
+  <script src="jeux%20(4).js"></script>
+  <script src="jeu-foot.js"></script>
+  <script>ouvrir('foot')</script>
+</body>
+</html>
