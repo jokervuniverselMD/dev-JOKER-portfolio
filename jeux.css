@@ -37,3 +37,11 @@ main{display:flex;flex-direction:column}#etat{order:1}#plateau{order:2}#options{
 .tapis .carte.dos{background:repeating-linear-gradient(45deg,#7a1030 0 6px,#b0204a 6px 12px);border:4px solid #fff}
 .tapis .carte:not(:disabled){box-shadow:0 0 0 3px #ffc857,0 8px 12px #000a;translate:0 -5px}
 .demande{font-size:2.2rem;align-self:center;background:#fff;color:#111;border-radius:50%;width:54px;height:54px;line-height:54px}.action{min-width:100px;margin:4px;font-weight:700}
+#plateau>canvas{max-width:96vw;border:5px solid #6b3318;border-radius:12px;box-shadow:0 18px 36px #000b}
+.tapis{transform:perspective(1000px) rotateX(7deg);transform-style:preserve-3d}
+.tapis .carte{transform:translateZ(8px);transition:transform .2s,box-shadow .2s}
+.tapis .carte:not(:disabled){transform:translateZ(20px) translateY(-5px)}
+.toile{transform:perspective(1000px) rotateX(4deg);transform-origin:center bottom}
+.cages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:min(96vw,620px);margin:10px auto}
+.cages button{padding:9px 5px}
+@media(max-width:420px){.cages{gap:4px}.cages button{font-size:.82rem;padding:8px 2px}}

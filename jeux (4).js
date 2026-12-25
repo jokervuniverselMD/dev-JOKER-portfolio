@@ -13,10 +13,17 @@ const bloque=siege=>enLigne()&&(!lien||!lien.open||siege!==moi);
 function bouton(zone,texte,action,presse){const b=el('button',texte);if(presse!=null)b.setAttribute('aria-pressed',presse);b.onclick=action;$(zone).append(b);return b}
 const choix=(zone,noms,i,action)=>noms.forEach((n,k)=>bouton(zone,n,()=>action(k),k===i));
 
+function libererRendus(){
+  document.querySelectorAll('#plateau canvas').forEach(canvas=>{
+    const renderer=canvas.__threeRenderer;
+    if(renderer){renderer.dispose();renderer.forceContextLoss();delete canvas.__threeRenderer}
+  });
+}
 function demarrer(nom,graine){
   if(window.Ambiance||typeof Ambiance!=='undefined')Ambiance.arreter();
   jeu=Object.hasOwn(JEUX,nom)?nom:'ludo';partie++;file=[];alea=generateur(graine);
   history.replaceState(null,'','#'+jeu);
+  libererRendus();
   ['onglets','modes','options','plateau'].forEach(z=>$(z).replaceChildren());dire('');
   Object.keys(JEUX).forEach(k=>bouton('onglets',JEUX[k].titre,()=>ouvrir(k),k===jeu));
   choix('modes',['Contre l’ordinateur','Amis sur ce téléphone','Ami en ligne'],mode,m=>{quitter();mode=m;ouvrir(jeu)});

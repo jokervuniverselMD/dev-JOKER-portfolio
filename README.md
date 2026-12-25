@@ -23,8 +23,9 @@
 | 🎲 Ludo | *Dé en 3D* |
 | ⭕ Mòpyon | *Cinq pions alignés* |
 | 🃏 Cartes | *Le 8 américain* |
+| ⚽ Football | *Séance de tirs au but avec joueurs 3D génériques* |
 
-*Quatre niveaux, jeu à plusieurs sur un téléphone ou en ligne avec un code.*
+*Échecs avec règles complètes et plateau 3D, vues en relief pour les autres plateaux et la table de cartes, quatre niveaux, jeu à plusieurs sur un téléphone ou en ligne avec un code.*
 
 ## 🛠️ *Technologies*
 
