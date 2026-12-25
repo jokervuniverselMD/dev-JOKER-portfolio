@@ -4,7 +4,7 @@ window.DATA = {
  nomDossier: "portfolio-joker-realiste-3d",
  accroche: "Je manie le code et j’explore la cybersécurité.",
  apropos: "Je suis Darbens Sterlin, alias Joker développeur. J’aime comprendre comment les choses fonctionnent, les construire avec du code et apprendre à les protéger. La cybersécurité me passionne : je la pratique dans un esprit éthique, avec autorisation.",
- photo: "images/joker.jpg",
+ photo: "joker.jpg",
  tiktok: "https://tiktok.com/@jokertec.dev",
  whatsapp: "https://whatsapp.com/channel/0029VbDxbVnDTkK6xgnh7L1L",
  contact: "b64:KzUwOTQ0NTY1ODU5LCs1MDk1NTU1MDA2Ng==",

@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Portfolio de Darbens Sterlin, alias Joker développeur : code, cybersécurité éthique, projets et laboratoire de programmation."><meta name="theme-color" content="#070812"><title>Darbens Sterlin — Joker développeur</title><link rel="stylesheet" href="style.css"></head><body>
+<meta name="description" content="Portfolio de Darbens Sterlin, alias Joker développeur : code, cybersécurité éthique, projets et laboratoire de programmation."><meta name="theme-color" content="#070812"><title>Darbens Sterlin — Joker développeur</title><link rel="icon" href="joker.jpg" type="image/jpeg"><link rel="stylesheet" href="style.css"></head><body>
 <nav aria-label="Navigation principale"><a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#labo">Codes</a><a href="#commandes">Commandes</a><a href="#contact">Contact</a><a href="admin.html">Admin</a></nav>
 <div id="voyage"><div id="scene"><div id="monde"><div id="anneau"></div><div class="sol"></div><div class="perso" id="perso"></div></div>
 <header id="titre"><h1 id="pseudo"></h1><p id="accroche"></p><p>Fais défiler pour descendre dans le mur.</p></header>
@@ -13,7 +13,7 @@
 <script src="data.js"></script><script src="common.js"></script><script>
 const d=charger();
 $('pseudo').textContent=d.pseudo;$('accroche').textContent=d.accroche;$('texte').textContent=d.apropos;
-if(/^https:\/\/|^images\//.test(d.photo)){$('photo').src=d.photo;$('photo').alt=d.nom;$('photo').hidden=false}
+if(/^https:\/\/|^images\/|^[^/]+\.(?:jpe?g|png|webp|gif)$/i.test(d.photo)){$('photo').src=d.photo;$('photo').alt=d.nom;$('photo').hidden=false}
 d.competences.split(',').forEach(c=>$('competences').append(el('span',c.trim(),'puce')));
 d.projets.forEach(p=>{const c=el('div','','carte');c.append(el('h3',p.titre),el('p',p.texte));
   if(lienSur(p.lien)){const a=el('a','Voir le projet');a.href=p.lien;a.rel='noopener';c.append(a)}$('liste-projets').append(c)});
