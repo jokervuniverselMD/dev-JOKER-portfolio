@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Portfolio de Darbens Sterlin, alias Joker développeur : code, cybersécurité éthique, projets et laboratoire de programmation."><meta name="theme-color" content="#070812"><meta property="og:type" content="website"><meta property="og:url" content="https://jokervuniverselmd.github.io/dev-JOKER-portfolio/"><meta property="og:title" content="Darbens Sterlin, Joker développeur"><meta property="og:description" content="Mon portfolio : code, cybersécurité éthique et jeux."><meta property="og:image" content="https://jokervuniverselmd.github.io/dev-JOKER-portfolio/images/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>Darbens Sterlin — Joker développeur</title><link rel="stylesheet" href="style.css"></head><body>
-<nav aria-label="Navigation principale"><a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#labo">Codes</a><a href="#commandes">Commandes</a><a href="#contact">Contact</a><a href="jeux.html">Jeux</a><a href="admin.html">Admin</a></nav>
+<meta name="description" content="Portfolio de Darbens Sterlin, alias Joker développeur : code, cybersécurité éthique, projets et laboratoire de programmation."><meta name="theme-color" content="#070812"><meta property="og:type" content="website"><meta property="og:url" content="https://jokervuniverselmd.github.io/dev-JOKER-portfolio/"><meta property="og:title" content="Darbens Sterlin, Joker développeur"><meta property="og:description" content="Mon portfolio : code, cybersécurité éthique et jeux."><meta property="og:image" content="https://jokervuniverselmd.github.io/dev-JOKER-portfolio/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><title>Darbens Sterlin — Joker développeur</title><link rel="stylesheet" href="style.css"></head><body>
+<nav aria-label="Navigation principale"><a href="jeux.html">🎮 Jeux</a><a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#labo">Codes</a><a href="#commandes">Commandes</a><a href="#contact">Contact</a><a href="admin.html">Admin</a></nav>
 <div id="voyage"><div id="scene"><div id="monde"><div id="anneau"></div><div class="sol"></div><div class="perso" id="perso"></div></div>
 <header id="titre"><h1 id="pseudo"></h1><p id="accroche"></p><p>Fais défiler pour descendre dans le mur.</p></header>
 <div id="sorti" hidden><pre id="s-texte"></pre></div>
@@ -62,4 +62,8 @@ const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(k>=0){const it=items[k];$('sorti').style.setProperty('--h',teinte(k));$('s-texte').textContent=it.x;$('s-titre').textContent=it.t;
       $('s-lien').hidden=!it.l;if(it.l)$('s-lien').href=it.l}}
 })();
-</script><script src="effets.js"></script><script src="robot.js"></script><script src="univers.js"></script></body></html>
+</script><script src="effets.js"></script><script src="robot.js"></script><script src="univers.js"></script><script>
+// Jeux en premier à l'entrée, et photo de secours si le dossier images manque
+(()=>{const g=document.querySelector('.portes');if(g){const b=document.createElement('button');b.className='porte3d';b.textContent='🎮 Jouer';b.onclick=()=>location.href='jeux.html';g.append(b);b.style.order=-1}
+const p=document.getElementById('photo');if(p){const secours=()=>{p.onerror=null;p.src='joker.jpg';p.hidden=false};p.onerror=secours;if(!p.getAttribute('src')||(p.complete&&!p.naturalWidth))secours()}})();
+</script></body></html>
