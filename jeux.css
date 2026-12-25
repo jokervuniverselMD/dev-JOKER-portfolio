@@ -15,3 +15,25 @@ button[aria-pressed=true]{background:#8b5cf6}button:disabled{opacity:.45;cursor:
 @keyframes saut{to{transform:translateY(-3px)}}
 .carte{width:58px;height:86px;background:#fff;color:#111;font:700 1.25rem Georgia,serif;padding:0;box-shadow:0 6px 10px #000a}.rouge{color:#c4161c}
 #modes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}input{font:700 1.1rem monospace;width:9ch;text-transform:uppercase;text-align:center;padding:8px;border-radius:10px;border:1px solid #8b5cf6;background:#05030f;color:#fff}
+.relief{transform:perspective(1100px) rotateX(20deg);border:6px solid #6b3318}
+.bois{background:#7a4322}.ivoire{background:#f3dfb2}.bois.choisi{background:#ffc857}
+.dame{width:76%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:min(5vw,28px)}
+.d0{background:radial-gradient(circle at 35% 30%,#fff,#d8c49a);color:#8a5a10;box-shadow:0 4px 0 #a8905c,0 6px 6px #000a}
+.d1{background:radial-gradient(circle at 35% 30%,#666,#141414);color:#ffc857;box-shadow:0 4px 0 #000,0 6px 6px #000a}
+canvas{display:block;margin:auto}
+.de{width:64px;height:64px;perspective:400px;margin:6px 12px;cursor:pointer}
+.cube{position:relative;width:48px;height:48px;margin:8px;transform-style:preserve-3d;transition:transform .6s}
+.f{position:absolute;inset:0;background:#fff;border:1px solid #999;border-radius:9px;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;padding:6px}
+.f i{width:9px;height:9px;border-radius:50%;background:#111}
+.f1{transform:translateZ(24px)}.f6{transform:rotateY(180deg) translateZ(24px)}.f3{transform:rotateY(90deg) translateZ(24px)}.f4{transform:rotateY(-90deg) translateZ(24px)}.f5{transform:rotateX(-90deg) translateZ(24px)}.f2{transform:rotateX(90deg) translateZ(24px)}
+.muet{position:fixed;right:8px;bottom:8px}
+/* Le plateau apparaît avant les réglages */
+main{display:flex;flex-direction:column}#etat{order:1}#plateau{order:2}#options{order:3}#modes{order:4}
+.grille{width:min(93vw,540px)}h1{font-size:1.6rem}#onglets{gap:5px}#onglets button{padding:6px 10px}
+/* Table de cartes */
+.tapis{width:min(95vw,620px);margin:auto;padding:14px 6px;border:10px solid #5a2a12;border-radius:28px;background:radial-gradient(circle,#178a55,#06462a);box-shadow:0 18px 35px #000b,inset 0 0 30px #0008}
+.tapis .carte{position:relative;width:62px;height:90px;background:linear-gradient(145deg,#fff,#e9e6dc);border:1px solid #999;border-radius:8px;opacity:1;color:#111}
+.tapis .carte.rouge{color:#c4161c}.carte b{font-size:2rem}.carte small{position:absolute;top:3px;left:5px;font-size:.75rem;line-height:1}.carte small.bas{top:auto;left:auto;bottom:3px;right:5px;rotate:180deg}
+.tapis .carte.dos{background:repeating-linear-gradient(45deg,#7a1030 0 6px,#b0204a 6px 12px);border:4px solid #fff}
+.tapis .carte:not(:disabled){box-shadow:0 0 0 3px #ffc857,0 8px 12px #000a;translate:0 -5px}
+.demande{font-size:2.2rem;align-self:center;background:#fff;color:#111;border-radius:50%;width:54px;height:54px;line-height:54px}.action{min-width:100px;margin:4px;font-weight:700}
