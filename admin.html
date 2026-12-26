@@ -1,12 +1,14 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Admin</title><link rel="stylesheet" href="style.css"></head><body>
+<title>Admin</title><link rel="stylesheet" href="style.css"><style>#porte,#panneau{max-width:720px;margin:24px auto;background:#0e0a24f2;border:1px solid #3ee6e055;border-radius:16px;box-shadow:0 20px 50px #000a;padding:28px 20px}#panneau h2{font-size:1.8rem}.secu{border:1px solid #ffc857;border-radius:10px;padding:14px;margin-bottom:20px}summary{cursor:pointer;font-weight:700}#panneau button{margin:4px}</style><style>html{background:#1f1f1f}body{background:linear-gradient(165deg,#0a1a2f,#1f1f1f 55%,#0a1a2f) fixed!important;color:#f2f3f5}body::before,body::after{display:none}canvas{opacity:.2}
+#porte,#panneau{background:linear-gradient(160deg,#1e2023,#1e1f22);border-color:#4c4e51}nav{background:#1e2023;border-color:#4c4e51}
+input,textarea{background:#1f1f1f;color:#f2f3f5;border-color:#4c4e51}button{background:#1e2023;color:#f2f3f5;border-color:#4c4e51}button:hover{background:#47484c}.secu{border-color:#4c4e51}a{color:#cfdcec}</style></head><body>
 <nav><a href="index.html">Voir le portfolio</a></nav>
 <section id="porte"><h2>Page admin</h2><label>Code<input type="password" id="mdp"></label><button id="entrer">Entrer</button><p id="erreur" role="alert"></p></section>
-<section id="panneau" hidden><h2>Modifier mon portfolio</h2><div id="champs"></div><div class="admin-actions"><h3>Ajouter du contenu</h3><p>Ces boutons ajoutent de vrais éléments dans les données locales du portfolio.</p><button id="ajouter-projet">+ Projet</button><button id="ajouter-code">+ Code</button><button id="ajouter-sujet">+ Sujet</button><button id="ajouter-commande">+ Commande</button><button id="ajouter-competence">+ Compétence</button></div>
+<section id="panneau" hidden><details class="secu"><summary>🔐 Changer le code admin</summary><label>Nouveau code (8 caractères minimum)<input type="password" id="n1" autocomplete="new-password"></label><label>Répète le code<input type="password" id="n2" autocomplete="new-password"></label><button type="button" id="changer">Télécharger code-admin.js</button><p id="msg" role="status"></p></details><h2>Modifier mon portfolio</h2><div id="champs"></div><div class="admin-actions"><h3>Ajouter du contenu</h3><p>Ces boutons ajoutent de vrais éléments dans les données locales du portfolio.</p><button id="ajouter-projet">+ Projet</button><button id="ajouter-code">+ Code</button><button id="ajouter-sujet">+ Sujet</button><button id="ajouter-commande">+ Commande</button><button id="ajouter-competence">+ Compétence</button></div>
 <button id="enregistrer">Enregistrer l’aperçu</button> <button id="exporter">Télécharger data.js</button> <button id="annuler">Annuler mes changements</button>
 <p id="etat" role="status"></p><h2>Historique</h2><ul id="historique"></ul></section>
-<script src="data.js"></script><script src="common.js"></script><script>
-const HASH='2a87c69371676ce364bb4034801da159f1d3f5149c5f197d567deda29f380e2d';
+<script src="code-admin.js"></script><script src="data.js"></script><script src="common.js"></script><script>
+const HASH=window.HASH_ADMIN||'2a87c69371676ce364bb4034801da159f1d3f5149c5f197d567deda29f380e2d';
 const d=charger();
 function ajouter(k,champs){const i=$('f_'+k);let a;
   try{a=JSON.parse(i.value||'[]');if(!Array.isArray(a))throw 0}catch(e){$('etat').textContent='Ajout impossible : corrige d’abord la forme de ce champ.';return}
@@ -20,7 +22,7 @@ $('ajouter-competence').onclick=()=>{const i=$('f_competences');const v=prompt('
 async function hacher(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 $('entrer').onclick=async()=>{if(await hacher($('mdp').value)===HASH){$('porte').hidden=true;$('panneau').hidden=false}else $('erreur').textContent='Code incorrect. Réessaie.'};
 $('mdp').onkeydown=e=>{if(e.key==='Enter')$('entrer').click()};
-const noms={nom:'Nom',nomDossier:'Nom conseillé du dossier / archive',pseudo:'Pseudo',accroche:'Phrase d’accueil',apropos:'À propos',photo:'Photo (https://… ou photo.jpg ou images/moi.jpg)',tiktok:'Lien TikTok',whatsapp:'Lien chaîne WhatsApp',github:'Lien GitHub',contact:'Contact WhatsApp direct (lien wa.me ou numéros avec indicatif, séparés par des virgules)',message:'Message automatique (utilisé avec un numéro)',email:'E-mail',competences:'Compétences (séparées par des virgules)',projets:'Projets (garde la même forme)',codes:'Exemples de code (garde la même forme)',sujets:'Sujets des planètes (garde la même forme)',commandes:'Commandes utiles (garde la même forme)'};
+const noms={nom:'Nom',nomDossier:'Nom conseillé du dossier / archive',pseudo:'Pseudo',accroche:'Phrase d’accueil',apropos:'À propos',photo:'Photo (https://… ou images/moi.jpg)',tiktok:'Lien TikTok',whatsapp:'Lien chaîne WhatsApp',github:'Lien GitHub',contact:'Contact WhatsApp direct (lien wa.me ou numéros avec indicatif, séparés par des virgules)',message:'Message automatique (utilisé avec un numéro)',email:'E-mail',competences:'Compétences (séparées par des virgules)',projets:'Projets (garde la même forme)',codes:'Exemples de code (garde la même forme)',sujets:'Sujets des planètes (garde la même forme)',commandes:'Commandes utiles (garde la même forme)'};
 for(const k in noms){const l=el('label',noms[k]),long=typeof d[k]!=='string'||k==='apropos',i=el(long?'textarea':'input');
   i.id='f_'+k;if(long)i.rows=k==='apropos'?5:10;i.value=k==='contact'?decoder(d[k]):typeof d[k]==='string'?d[k]:JSON.stringify(d[k],null,1);l.append(i);$('champs').append(l)}
 function lire(){const r={};for(const k in noms){const v=$('f_'+k).value;
@@ -36,4 +38,9 @@ $('exporter').onclick=()=>essayer(n=>{const a=el('a');a.href=URL.createObjectURL
   $('etat').textContent='Remplace data.js sur GitHub pour que tout le monde voie les changements.'});
 $('annuler').onclick=()=>{localStorage.removeItem(KEY);location.reload()};
 afficher();
+</script><script>
+document.getElementById('changer').onclick=async()=>{const [a,b,m]=['n1','n2','msg'].map(i=>document.getElementById(i));
+  if(a.value.length<8||a.value!==b.value){m.textContent='Les deux codes doivent être identiques, avec 8 caractères minimum.';return}
+  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(["window.HASH_ADMIN='"+await hacher(a.value)+"';\n"],{type:'text/javascript'}));l.download='code-admin.js';l.click();a.value=b.value='';
+  m.textContent='Envoie code-admin.js sur GitHub : le nouveau code sera alors actif.'};
 </script></body></html>
