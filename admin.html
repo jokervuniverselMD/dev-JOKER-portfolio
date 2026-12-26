@@ -43,4 +43,4 @@ document.getElementById('changer').onclick=async()=>{const [a,b,m]=['n1','n2','m
   if(a.value.length<8||a.value!==b.value){m.textContent='Les deux codes doivent être identiques, avec 8 caractères minimum.';return}
   const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(["window.HASH_ADMIN='"+await hacher(a.value)+"';\n"],{type:'text/javascript'}));l.download='code-admin.js';l.click();a.value=b.value='';
   m.textContent='Envoie code-admin.js sur GitHub : le nouveau code sera alors actif.'};
-</script></body></html>
+</script><script src="protection.js"></script></body></html>
