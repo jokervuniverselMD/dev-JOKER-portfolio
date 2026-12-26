@@ -14,6 +14,7 @@ window.Echecs3D = {
       rendererEchecs.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       rendererEchecs.setSize(width, height);
       rendererEchecs.shadowMap.enabled = true;
+      rendererEchecs.domElement.classList.add('canvas-echecs-premium');
       rendererEchecs.domElement.style.width = 'min(96vw, 640px)';
       rendererEchecs.domElement.style.height = 'auto';
       rendererEchecs.domElement.setAttribute('aria-label', 'Plateau d’échecs en 3D');
@@ -32,9 +33,9 @@ window.Echecs3D = {
     }
     const scene = new T.Scene();
     sceneEchecs = scene;
-    scene.background = new T.Color('#100b25');
-    scene.add(new T.HemisphereLight('#fff1d2', '#34204f', 1.2));
-    const light = new T.DirectionalLight('#fff4d8', 1.7);
+    scene.background = new T.Color('#0b0d11');
+    scene.add(new T.HemisphereLight('#e8edf5', '#262a31', 1.2));
+    const light = new T.DirectionalLight('#f2f4f7', 1.7);
     light.position.set(-5, 10, 7);
     scene.add(light);
     const plateau = new T.Group();
@@ -43,13 +44,13 @@ window.Echecs3D = {
     const camera = new T.PerspectiveCamera(36, 1, 0.1, 100);
     camera.position.set(8, 11, 12);
     camera.lookAt(0, 0, 0);
-    const wood = new T.MeshStandardMaterial({ color: '#57351f', roughness: 0.72 });
-    const pale = new T.MeshStandardMaterial({ color: '#f1d8ae', roughness: 0.62 });
-    const dark = new T.MeshStandardMaterial({ color: '#815735', roughness: 0.7 });
-    const picked = new T.MeshStandardMaterial({ color: '#ffc857', roughness: 0.55 });
-    const move = new T.MeshStandardMaterial({ color: '#28b5a0', roughness: 0.5 });
-    const white = new T.MeshStandardMaterial({ color: '#fff0d3', roughness: 0.38, metalness: 0.08 });
-    const black = new T.MeshStandardMaterial({ color: '#30263d', roughness: 0.4, metalness: 0.12 });
+    const wood = new T.MeshStandardMaterial({ color: '#171a1f', roughness: 0.68 });
+    const pale = new T.MeshStandardMaterial({ color: '#4c515a', roughness: 0.62 });
+    const dark = new T.MeshStandardMaterial({ color: '#202329', roughness: 0.7 });
+    const picked = new T.MeshStandardMaterial({ color: '#c7a45e', roughness: 0.55 });
+    const move = new T.MeshStandardMaterial({ color: '#567666', roughness: 0.5 });
+    const white = new T.MeshStandardMaterial({ color: '#d5d9df', roughness: 0.3, metalness: 0.2 });
+    const black = new T.MeshStandardMaterial({ color: '#080a0d', roughness: 0.28, metalness: 0.25 });
     const raycaster = new T.Raycaster(), pointer = new T.Vector2(), squares = [];
 
     const base = new T.Mesh(new T.BoxGeometry(8.35, 0.36, 8.35), wood);

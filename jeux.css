@@ -7,15 +7,16 @@ button[aria-pressed=true]{background:#8b5cf6}button:disabled{opacity:.45;cursor:
 #etat{min-height:48px;font-weight:700;color:#ffc857}
 .grille{display:grid;width:min(96vw,540px);aspect-ratio:1;margin:auto;box-shadow:0 14px 0 #2a165f,0 30px 50px #000c;border-radius:6px;overflow:hidden}
 .case{position:relative;padding:0;border:0;border-radius:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;min-width:0;min-height:0;line-height:1}
-.echec{font-size:min(9vw,48px)}.clair{background:#cfc4f5}.fonce{background:#6d4fc4}.choisi{background:#ffc857}.cible::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#0a9d8a}
-.pw{color:#fff;text-shadow:0 0 2px #000,0 2px 3px #000}.pb{color:#111}
+.echec{font-size:min(9vw,48px)}.clair{background:#4c515a}.fonce{background:#202329}.choisi{background:#c7a45e}.cible::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#b4975a99}
+.pw{color:#d5d9df;text-shadow:0 1px 3px #000}.pb{color:#12151a;-webkit-text-stroke:1px #b7bec8;text-shadow:0 1px 2px #fff3}
 .mop{background:#f4efdc;border:1px solid #9aa9c9;font:900 min(5vw,28px) system-ui}.X{color:#1746c4}.O{color:#d12b2b}.gagne{background:#ffc857}
 .ludo{background:#f5f2ea;border:1px solid #bbb;opacity:1!important}.c0{background:#e5484d}.c1{background:#30a46c}.c2{background:#f5b301}.c3{background:#3b82f6}.sur{box-shadow:inset 0 0 0 2px #666}
 .pion{width:46%;aspect-ratio:1;border-radius:50%;border:2px solid #fff;padding:0;box-shadow:0 2px 3px #000a}.pion.jouable{animation:saut .5s infinite alternate;border-color:#000;width:62%}
 @keyframes saut{to{transform:translateY(-3px)}}
 .carte{width:58px;height:86px;background:#fff;color:#111;font:700 1.25rem Georgia,serif;padding:0;box-shadow:0 6px 10px #000a}.rouge{color:#c4161c}
 #modes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}input{font:700 1.1rem monospace;width:9ch;text-transform:uppercase;text-align:center;padding:8px;border-radius:10px;border:1px solid #8b5cf6;background:#05030f;color:#fff}
-.relief{transform:perspective(1100px) rotateX(20deg);border:6px solid #6b3318}
+.relief{transform:perspective(1100px) rotateX(20deg);border:6px solid #b4975a}
+.grille.relief{box-shadow:0 14px 0 #333840,0 30px 50px #000c}
 .bois{background:#7a4322}.ivoire{background:#f3dfb2}.bois.choisi{background:#ffc857}
 .dame{width:76%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:min(5vw,28px)}
 .d0{background:radial-gradient(circle at 35% 30%,#fff,#d8c49a);color:#8a5a10;box-shadow:0 4px 0 #a8905c,0 6px 6px #000a}
@@ -38,6 +39,7 @@ main{display:flex;flex-direction:column}#etat{order:1}#plateau{order:2}#options{
 .tapis .carte:not(:disabled){box-shadow:0 0 0 3px #ffc857,0 8px 12px #000a;translate:0 -5px}
 .demande{font-size:2.2rem;align-self:center;background:#fff;color:#111;border-radius:50%;width:54px;height:54px;line-height:54px}.action{min-width:100px;margin:4px;font-weight:700}
 #plateau>canvas{max-width:96vw;border:5px solid #6b3318;border-radius:12px;box-shadow:0 18px 36px #000b}
+#plateau>canvas.canvas-echecs-premium{border-color:#b4975a;box-shadow:0 18px 36px #000b}
 .tapis{transform:perspective(1000px) rotateX(7deg);transform-style:preserve-3d}
 .tapis .carte{transform:translateZ(8px);transition:transform .2s,box-shadow .2s}
 .tapis .carte:not(:disabled){transform:translateZ(20px) translateY(-5px)}
