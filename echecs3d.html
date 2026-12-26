@@ -29,8 +29,8 @@ const rendu=new THREE.WebGLRenderer({antialias:true,alpha:true});
 rendu.setPixelRatio(Math.min(devicePixelRatio,2));
 rendu.shadowMap.enabled=true;
 document.body.appendChild(rendu.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x223333,.65));
-const soleil=new THREE.DirectionalLight(0xfff0d0,.75);
+scene.add(new THREE.HemisphereLight(0xffffff,0x223333,.5));
+const soleil=new THREE.DirectionalLight(0xfff0d0,.6);
 soleil.position.set(4,10,5);soleil.castShadow=true;soleil.shadow.bias=-.0005;
 soleil.shadow.mapSize.set(2048,2048);
 Object.assign(soleil.shadow.camera,{left:-6,right:6,top:6,bottom:-6});
@@ -182,10 +182,10 @@ function toucher(s){
   choisir(p&&p.color===jeu.turn()&&s!==choisie?s:null);
 }
 
-let angle=0, hauteur=.95, zoom=1, bouge=0;
+let angle=0, hauteur=.95, zoom=1, bouge=0, derniereImage=0;
 const doigts=new Map(), rayon=new THREE.Raycaster();
 function placerCamera(){
-  const d=(innerWidth<innerHeight?12.5*Math.max(1,.65*innerHeight/innerWidth):13)*zoom;
+  const d=(innerWidth<innerHeight?11.5*Math.max(1,.65*innerHeight/innerWidth):12)*zoom;
   cam.position.set(d*Math.sin(angle)*Math.cos(hauteur),d*Math.sin(hauteur),d*Math.cos(angle)*Math.cos(hauteur));
   cam.lookAt(0,0,0);
 }
@@ -221,6 +221,8 @@ tourner.onclick=()=>angle+=Math.PI;
 function taille(){rendu.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}
 addEventListener('resize',taille);taille();dessiner();
 rendu.setAnimationLoop(t=>{
+  if(derniereImage)angle+=Math.min(t-derniereImage,50)*.00012;
+  derniereImage=t;
   if(anim){
     const k=Math.min(1,(performance.now()-anim.t)/450);
     anim.o.position.lerpVectors(anim.de,anim.vers,k);

@@ -3,10 +3,10 @@ JEUX.match={titre:'🏟️ Match 11 c. 11',lancer(){
   const p=partie,zone=$('plateau');document.body.classList.remove('en-match');
   if(mode!==0){dire('Le match amical se joue contre l’ordinateur pour l’instant. Touche « Contre l’ordinateur ».');return {appliquer:()=>false,pret:()=>false,indice:()=>'Choisis « Contre l’ordinateur ».'}}
   const liste=(titre,val,noms,maj)=>{const l=el('label',titre),s=el('select');noms.forEach(([v,n])=>{const o=el('option',n);o.value=v;s.append(o)});s.value=val;s.onchange=()=>maj(+s.value);l.append(s);return l};
-  const equipes=EQUIPES.map((e,i)=>[i,e[0]+' ('+e[2]+')']),menu=el('div',null,'menu-match'),go=el('button','Coup d’envoi','action');
-  menu.append(liste('Mon équipe',monEquipe,equipes,v=>monEquipe=v),liste('Adversaire',sonEquipe,equipes,v=>sonEquipe=v),liste('Durée',dureeMatch,[[2,'2 minutes'],[3,'3 minutes'],[6,'6 minutes']],v=>dureeMatch=v),go);
+  const equipes=EQUIPES.map((e,i)=>[i,e[0]+' ('+e[2]+')']),menu=el('div',null,'menu-match'),go=el('button','Coup d’envoi','action'),club=el('button','Mon club · carrière','action');
+  menu.append(liste('Mon équipe',monEquipe,equipes,v=>monEquipe=v),liste('Adversaire',sonEquipe,equipes,v=>sonEquipe=v),liste('Durée',dureeMatch,[[2,'2 minutes'],[3,'3 minutes'],[6,'6 minutes']],v=>dureeMatch=v),club,go);
   zone.replaceChildren(menu);dire('Match amical : choisis les équipes.');
-  go.onclick=jouer;
+  go.onclick=jouer;club.onclick=()=>Club.ecran(zone,()=>ouvrir('match'));
   function jouer(){
     const L=400,H=600,eq=[EQUIPES[monEquipe],EQUIPES[sonEquipe]];
     const FORME=[[.5,.96],[.14,.8],[.37,.83],[.63,.83],[.86,.8],[.25,.62],[.5,.66],[.75,.62],[.18,.44],[.5,.4],[.82,.44]];
@@ -62,8 +62,8 @@ JEUX.match={titre:'🏟️ Match 11 c. 11',lancer(){
           else{balle.vy*=-.6;balle.y=Math.max(6,Math.min(H-6,balle.y))}}}
       if(!mi&&temps>=dureeMatch*30){mi=true;replacer(1);dire('Mi-temps : '+buts[0]+' – '+buts[1])}
       if(temps>=dureeMatch*60)terminer()}
-    function terminer(){fini=true;document.body.classList.remove('en-match');onkeydown=onkeyup=null;const total=poss[0]+poss[1]||1,pc=Math.round(poss[0]/total*100);
-      const bilan=el('div',null,'bilan');bilan.append(el('h2',eq[0][0]+' '+buts[0]+' – '+buts[1]+' '+eq[1][0]),el('p','Possession : '+pc+' % – '+(100-pc)+' %'),el('p','Tirs : '+tirs[0]+' – '+tirs[1]),el('p',marqueurs.length?'Buts : '+marqueurs.join(', '):'Aucun but.'));
+    function terminer(){fini=true;document.body.classList.remove('en-match');onkeydown=onkeyup=null;const total=poss[0]+poss[1]||1,pc=Math.round(poss[0]/total*100),gain=Club.gain(buts[0],buts[1]);
+      const bilan=el('div',null,'bilan');bilan.append(el('h2',eq[0][0]+' '+buts[0]+' – '+buts[1]+' '+eq[1][0]),el('p','Possession : '+pc+' % – '+(100-pc)+' %'),el('p','Tirs : '+tirs[0]+' – '+tirs[1]),el('p',marqueurs.length?'Buts : '+marqueurs.join(', '):'Aucun but.'),el('p','Récompense : '+gain+' pièces pour ton club.'));
       const b=el('button','Rejouer','action');b.onclick=()=>ouvrir('match');bilan.append(b);zone.replaceChildren(bilan);
       dire(buts[0]>buts[1]?'Fin du match : tu as gagné !':buts[0]<buts[1]?'Fin du match : défaite.':'Fin du match : égalité.')}
     function dessiner(){

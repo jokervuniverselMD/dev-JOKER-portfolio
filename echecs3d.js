@@ -1,9 +1,10 @@
-let rendererEchecs=null,sceneEchecs=null;
+let rendererEchecs=null,sceneEchecs=null,rotationFrame=0;
 window.Echecs3D = {
   dessiner(container, board, selected, targets, click, flipped) {
     const T = window.THREE;
     if (!T) throw new Error('Three.js n’est pas chargé.');
-    const width = 560, height = 560;
+    if (rotationFrame) cancelAnimationFrame(rotationFrame);
+    const width = 640, height = 640;
     if (!rendererEchecs || rendererEchecs.domElement.parentElement !== container) {
       if (rendererEchecs) {
         rendererEchecs.dispose();
@@ -13,7 +14,7 @@ window.Echecs3D = {
       rendererEchecs.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       rendererEchecs.setSize(width, height);
       rendererEchecs.shadowMap.enabled = true;
-      rendererEchecs.domElement.style.width = 'min(94vw, 560px)';
+      rendererEchecs.domElement.style.width = 'min(96vw, 640px)';
       rendererEchecs.domElement.style.height = 'auto';
       rendererEchecs.domElement.setAttribute('aria-label', 'Plateau d’échecs en 3D');
       rendererEchecs.domElement.setAttribute('role', 'img');
@@ -32,10 +33,12 @@ window.Echecs3D = {
     const scene = new T.Scene();
     sceneEchecs = scene;
     scene.background = new T.Color('#100b25');
-    scene.add(new T.HemisphereLight('#fff1d2', '#34204f', 2));
-    const light = new T.DirectionalLight('#fff4d8', 3);
+    scene.add(new T.HemisphereLight('#fff1d2', '#34204f', 1.2));
+    const light = new T.DirectionalLight('#fff4d8', 1.7);
     light.position.set(-5, 10, 7);
     scene.add(light);
+    const plateau = new T.Group();
+    scene.add(plateau);
 
     const camera = new T.PerspectiveCamera(36, 1, 0.1, 100);
     camera.position.set(8, 11, 12);
@@ -52,7 +55,7 @@ window.Echecs3D = {
     const base = new T.Mesh(new T.BoxGeometry(8.35, 0.36, 8.35), wood);
     base.position.y = -0.22;
     base.receiveShadow = true;
-    scene.add(base);
+    plateau.add(base);
 
     board.forEach((row, r) => row.forEach((piece, c) => {
       const file = flipped ? 7 - c : c;
@@ -63,7 +66,7 @@ window.Echecs3D = {
       tile.position.set(c - 3.5, 0.025, r - 3.5);
       tile.userData.square = square;
       tile.receiveShadow = true;
-      scene.add(tile);
+      plateau.add(tile);
       squares.push(tile);
 
       if (!piece) return;
@@ -75,7 +78,7 @@ window.Echecs3D = {
         mesh.scale.set(...scale);
         mesh.castShadow = true;
         mesh.receiveShadow = true;
-        scene.add(mesh);
+        plateau.add(mesh);
       };
       add(new T.CylinderGeometry(0.25, 0.34, 0.12, 24), 0.15);
       add(new T.CylinderGeometry(0.14, 0.23, 0.34, 20), 0.36);
@@ -90,7 +93,15 @@ window.Echecs3D = {
       }
     }));
 
-    rendererEchecs.render(scene, camera);
+    let previousFrame = 0;
+    const tourner = time => {
+      if (rendererEchecs.domElement.parentElement !== container) return;
+      if (previousFrame) plateau.rotation.y += Math.min(time - previousFrame, 50) * 0.00012;
+      previousFrame = time;
+      rendererEchecs.render(scene, camera);
+      rotationFrame = requestAnimationFrame(tourner);
+    };
+    rotationFrame = requestAnimationFrame(tourner);
     rendererEchecs.domElement.onclick = event => {
       const rect = rendererEchecs.domElement.getBoundingClientRect();
       pointer.set((event.clientX - rect.left) / rect.width * 2 - 1,
