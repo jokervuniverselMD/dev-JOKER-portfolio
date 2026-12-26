@@ -14,14 +14,14 @@ button{font:inherit;font-size:15px;padding:10px 14px;border:1px solid #c9a45c;bo
 </style>
 </head>
 <body>
-<div id="haut">Chargement… (il faut Internet)</div>
+<div id="haut">Chargement du plateau…</div>
 <div id="bas">
 <button id="annuler">Annuler le coup</button>
 <button id="tourner">Changer de côté</button>
 <button id="nouveau">Nouvelle partie</button>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="three-lib.js"></script>
+<script src="chess-lib.js"></script>
 <script>
 const jeu=new Chess(), scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(40,1,.1,100);
